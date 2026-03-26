@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Clicker+Script&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --skin-color: #ec1839;
+  --bg-black-900: #f2f2fc;
+  --bg-black-100: #fdf9ff;
+  --text-black-50: #e8dfec;
+  --text-black-900: #302e4d;
+  --text-black-700: #504e70;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Oswald', sans-serif;
+  background-color: #000;
+  color: var(--bg-black-100);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--skin-color);
+  border-radius: 3px;
+}
+
+/* Typing cursor blink */
+@keyframes blink {
+  0%, 100% { border-right-color: var(--skin-color); }
+  50% { border-right-color: transparent; }
+}
+.typing-cursor {
+  border-right: 2px solid var(--skin-color);
+  animation: blink 0.7s infinite;
+}
+
+/* Skill bar animation */
+@keyframes fillBar {
+  from { width: 0%; }
+}
+.skill-bar-fill {
+  animation: fillBar 1.8s ease forwards;
+}
+
+/* Nav active */
+.nav-link.active {
+  color: var(--skin-color) !important;
+}
+
+/* Section heading underline */
+.section-heading::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 4px;
+  background: var(--skin-color);
+  margin-top: 4px;
+}
+.section-heading::before {
+  content: '';
+  display: block;
+  width: 30px;
+  height: 4px;
+  background: var(--skin-color);
+  margin-top: 12px;
+  position: absolute;
+  bottom: -10px;
+}
